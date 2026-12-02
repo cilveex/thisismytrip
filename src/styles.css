@@ -754,7 +754,12 @@ dialog.compare-dialog[open] {
 .ex-home {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 2px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  padding: 3px 10px 3px 8px;
+  cursor: pointer;
   border-radius: 9999px;
   border: 2px solid #fff;
   font: 800 13px/1.4 var(--font-sans);

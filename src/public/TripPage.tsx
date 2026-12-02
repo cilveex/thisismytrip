@@ -18,9 +18,9 @@ import { isKey, useI18n, type Lang } from "./i18n";
 const SECTIONS = [
   { id: "flights", key: "nav.flights" },
   { id: "stay", key: "nav.stay" },
+  { id: "explore", key: "nav.explore" },
   { id: "why", key: "nav.why" },
   { id: "days", key: "nav.days" },
-  { id: "explore", key: "nav.explore" },
   { id: "budget", key: "nav.budget" },
   { id: "info", key: "nav.info" },
 ] as const;
@@ -66,9 +66,9 @@ function Page() {
           <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">
             <Flights trip={trip} />
             <StaySection trip={trip} />
+            <ExploreSection trip={trip} />
             {hasWhy(trip) && <Why trip={trip} />}
             <Days trip={trip} />
-            <ExploreSection trip={trip} />
             <Costs />
             {trip.goodToKnow.length > 0 && <GoodToKnow trip={trip} />}
           </div>

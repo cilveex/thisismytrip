@@ -6,6 +6,8 @@
  * time. Photos from Wikimedia Commons, shown with their author and licence.
  * `maps` is the Google Maps search text: name plus town, so the right place comes up first.
  */
+import type { Who } from "@/lib/trip-data";
+
 export type PlaceKind = "cafe" | "food" | "sight";
 
 export interface Place {
@@ -28,6 +30,44 @@ const commons = (file: string, by: string, license: string) => ({
 
 export const PLACES: Place[] = [
   /* ---- Cafés ---- */
+  {
+    id: "black-sand-gelato",
+    kind: "cafe",
+    name: "Black Sand Gelato & Lounge",
+    // Calle el Lajial 14; OpenStreetMap only has the street, so the pin is approximate
+    lat: 28.2319,
+    lng: -16.8406,
+    maps: "Black Sand Gelato & Lounge, Playa de la Arena",
+    note: {
+      lv: "Itāļu saldējums un kafija. Labākā saldumu vieta Playa de la Arena pēc Tripadvisor, 4,5★.",
+      en: "Italian ice cream and coffee. Tripadvisor's top dessert spot in Playa de la Arena, 4.5★.",
+    },
+  },
+  {
+    id: "casa-del-gelato",
+    kind: "cafe",
+    name: "La Casa del Gelato",
+    // Avenida Marítima, Seguro de Sol centre; pin is approximate
+    lat: 28.23057,
+    lng: -16.84047,
+    maps: "La Casa del Gelato, Puerto de Santiago",
+    note: {
+      lv: "Saldējums uz promenādes pie pludmales.",
+      en: "Ice cream on the promenade by the beach.",
+    },
+  },
+  {
+    id: "the-view",
+    kind: "cafe",
+    name: "The View",
+    lat: 28.22535,
+    lng: -16.83836,
+    maps: "The View, Calle Pájaro Canario, Playa de la Arena",
+    note: {
+      lv: "Brokastis un brančs ar skatu uz jūru. Iesaka granolas bļodu.",
+      en: "Breakfast and brunch with a sea view. Reviewers recommend the granola bowl.",
+    },
+  },
   {
     id: "tea-house",
     kind: "cafe",
@@ -78,6 +118,55 @@ export const PLACES: Place[] = [
   },
 
   /* ---- Restaurants ---- */
+  {
+    id: "poggetto",
+    kind: "food",
+    name: "Poggetto Ristorante Italiano",
+    // Avenida Marítima 22, a few doors from Pancho; pin is approximate
+    lat: 28.2302,
+    lng: -16.84075,
+    maps: "Poggetto Ristorante Italiano, Avenida Marítima 22, Puerto de Santiago",
+    note: {
+      lv: "Ģimenes itāļu restorāns ar skatu uz jūru. Viens no labākajiem Puerto de Santiago, 4,9★. Labs variants arī bērniem.",
+      en: "Family-run Italian with a sea view. One of the best in Puerto de Santiago, 4.9★. Easy with kids too.",
+    },
+  },
+  {
+    id: "pancho",
+    kind: "food",
+    name: "Pancho",
+    lat: 28.2305,
+    lng: -16.84083,
+    maps: "Restaurante Pancho, Avenida Marítima 26, Puerto de Santiago",
+    note: {
+      lv: "Zivis un jūras veltes pie pašas jūras, laba vīnu izvēle. Vakarā labāk rezervēt.",
+      en: "Fish and seafood right by the sea, good wines. Book for dinner.",
+    },
+  },
+  {
+    id: "casa-pepe",
+    kind: "food",
+    name: "Casa Pepe",
+    lat: 28.23023,
+    lng: -16.84032,
+    maps: "Casa Pepe, Avenida Marítima, Puerto de Santiago",
+    note: {
+      lv: "Spāņu virtuve, slavena ar paelju.",
+      en: "Spanish food, known for its paella.",
+    },
+  },
+  {
+    id: "delhi-darbar",
+    kind: "food",
+    name: "Delhi Darbar",
+    lat: 28.23467,
+    lng: -16.84126,
+    maps: "Delhi Darbar, Avenida Marítima, Puerto de Santiago",
+    note: {
+      lv: "Indiešu restorāns, ļoti uzslavēti kariji.",
+      en: "Indian restaurant with highly praised curries.",
+    },
+  },
   {
     id: "kv-bar",
     kind: "food",
@@ -251,5 +340,41 @@ export const PLACES: Place[] = [
     ),
   },
 ];
+
+/** Straight-line distance in metres */
+export function metres(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const r = Math.PI / 180;
+  const x = (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r);
+  const y = (b.lat - a.lat) * r;
+  return Math.hypot(x, y) * 6_371_000;
+}
+
+/** Where we stay, when the apartments have no spot on the map */
+export const BEACH = { lat: 28.22965, lng: -16.8409 };
+
+/** Within this of the apartments counts as "nearby": the map opens on these */
+export const NEAR_M = 2500;
+
+/** "Nearby": within NEAR_M of an apartment (of the beach when no apartment has a spot) */
+export const isNear = (p: { lat: number; lng: number }, homes: { lat: number; lng: number }[]) =>
+  (homes.length ? homes : [BEACH]).some((h) => metres(h, p) <= NEAR_M);
+
+/** Metres to the closest apartment (to the beach when no apartment has a spot) */
+export const fromHome = (p: { lat: number; lng: number }, homes: { lat: number; lng: number }[]) =>
+  Math.min(...(homes.length ? homes : [BEACH]).map((h) => metres(h, p)));
+
+/** An apartment on the map */
+export interface Home {
+  id: string;
+  lat: number;
+  lng: number;
+  /** On the pin: "Ģimene" / "A un L" */
+  label: string;
+  /** In the popup: the place's name and who stays there */
+  name: string;
+  who: string;
+  group: Who;
+  maps: string | null;
+}
 
 export const mapsSearch = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.maps)}`;

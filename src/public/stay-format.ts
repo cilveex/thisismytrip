@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { PublicTrip } from "@/lib/public-trip";
 import type { Who } from "@/lib/trip-data";
 import { useI18n, type I18n } from "./i18n";
-import type { StayPin } from "./StaysMap";
 
 export type Stay = PublicTrip["stays"][number];
 
@@ -18,8 +16,6 @@ export const mapsUrl = (s: Stay) =>
 /** Map pin text: "Ģimene" / "A un L". Both places are paid for, so no prices. */
 export const pinLabel = (s: Stay, t: I18n["t"]) => t(s.who === "family" ? "pin.family" : "pin.couple");
 
-export const hasSpot = (s: Stay): s is Stay & { lat: number; lng: number } => s.lat != null && s.lng != null;
-
 /** Family places before couple places; otherwise the planner's order */
 export const sortStays = (stays: Stay[]) => [...stays].sort((a, b) => Number(a.who === "couple") - Number(b.who === "couple"));
 
@@ -29,70 +25,4 @@ export function useGroups(trip: PublicTrip) {
   const names = (who: string) => listJoin(trip.travellers.filter((x) => x.apt === who).map((x) => x.name), t("and"));
   const group = (who: Who) => (who === "family" ? t("group.family") : names("couple") || t("group.couple"));
   return { names, group };
-}
-
-/** Map pins for the places that have a spot */
-export function usePins(stays: Stay[], group: (who: Who) => string) {
-  const { t } = useI18n();
-  const pins: StayPin[] = stays.filter(hasSpot).map((s) => {
-    return {
-      id: s.id,
-      lat: s.lat,
-      lng: s.lng,
-      label: pinLabel(s, t),
-      group: s.who,
-      booked: s.booked,
-      driveMin: s.driveMin,
-      title: [
-        s.name,
-        group(s.who),
-        s.booked ? t("stay.booked") : "",
-      ]
-        .filter(Boolean)
-        .join(", "),
-      preview: {
-        img: s.photos?.[0],
-        name: s.name,
-        total: s.area,
-      },
-    };
-  });
-  // A string, so the map redraws only when the pins really change (realtime sends new objects)
-  return JSON.stringify(pins);
-}
-
-/** Live media query */
-export function useMedia(q: string) {
-  const subscribe = useCallback(
-    (cb: () => void) => {
-      const m = window.matchMedia(q);
-      m.addEventListener("change", cb);
-      return () => m.removeEventListener("change", cb);
-    },
-    [q],
-  );
-  return useSyncExternalStore(subscribe, () => window.matchMedia(q).matches, () => false);
-}
-
-const isCompare = () => (window.history.state as { compare?: boolean } | null)?.compare === true;
-
-/** Open state kept in history, so the phone's back button closes the table */
-export function useCompare() {
-  const [isOpen, setOpen] = useState(isCompare);
-  useEffect(() => {
-    const onPop = () => setOpen(isCompare());
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-  return {
-    isOpen,
-    open: () => {
-      window.history.pushState({ compare: true }, "", window.location.pathname + window.location.search);
-      setOpen(true);
-    },
-    close: () => {
-      if (isCompare()) window.history.back(); // popstate closes it
-      else setOpen(false);
-    },
-  };
 }
