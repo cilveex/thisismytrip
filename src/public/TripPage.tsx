@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Briefcase, CalendarPlus, Car, CircleCheck, Compass, ExternalLink, Footprints, Home, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
+import { Briefcase, CalendarPlus, Car, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
 import { usePublicTrip } from "@/lib/public-store";
 import type { PublicTrip } from "@/lib/public-trip";
 import { hasTime, leaveAt, meetAt } from "@/lib/flights";
@@ -487,8 +487,8 @@ function shiftZone(depart: string, fromCode: string, arrive: string, toCode: str
 
 function StaySection({ trip }: { trip: PublicTrip }) {
   const { t } = useI18n();
-  // Only the booked places: one for the family, one for Alvis and Lera. No favourites.
-  const stays = trip.stays.filter((s) => s.booked).map((s) => ({ ...s, favourite: undefined }));
+  // Only the booked places: one for the family, one for Alvis and Lera. No favourites, no prices (both are paid).
+  const stays = trip.stays.filter((s) => s.booked).map((s) => ({ ...s, favourite: undefined, price: undefined }));
   return (
     <Section id="stay" title={t("stay.title")} icon={<MapPin className="h-6 w-6" />}>
       {stays.length ? <Stays trip={{ ...trip, stays }} /> : <p className="text-xl">{t("stay.none")}</p>}
@@ -556,8 +556,6 @@ function Days({ trip }: { trip: PublicTrip }) {
 
 /** What the big things cost. Fixed amounts, written here rather than worked out from the planner. */
 const COSTS = {
-  family: 1036.3,
-  couple: 620,
   car: 363.55,
   carImg: "https://top-car-hire.com/uploads/images/GROUP-23-V-FVMR-VW-TRANSPORTER.png",
   loro: 44,
@@ -595,8 +593,6 @@ function Costs() {
   return (
     <Section id="budget" title={t("budget.title")} icon={<Wallet className="h-6 w-6" />}>
       <ul className="divide-y rounded-[var(--radius-card)] border bg-card px-4 md:px-6">
-        <CostRow icon={<Home className="h-6 w-6" />} label={t("cost.family")} amount={money(COSTS.family, lang)} />
-        <CostRow icon={<Home className="h-6 w-6" />} label={t("cost.couple")} amount={money(COSTS.couple, lang)} />
         <CostRow icon={<Car className="h-6 w-6" />} label={t("cost.car")} detail={t("cost.carDates")} amount={money(COSTS.car, lang)}>
           <img
             src={COSTS.carImg}

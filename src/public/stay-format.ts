@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { PublicTrip } from "@/lib/public-trip";
-import { eur } from "@/lib/budget";
-import { NIGHTS, type Who } from "@/lib/trip-data";
-import { useI18n } from "./i18n";
+import type { Who } from "@/lib/trip-data";
+import { useI18n, type I18n } from "./i18n";
 import type { StayPin } from "./StaysMap";
 
 export type Stay = PublicTrip["stays"][number];
@@ -16,8 +15,8 @@ export const mapsUrl = (s: Stay) =>
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`
       : null;
 
-/** "€1 400", or "≈ €1 400" for an area estimate; the name when there's no price */
-export const pinLabel = (s: Stay) => (s.price ? `${s.price.estimate ? "≈ " : ""}${eur(s.price.total)}` : s.name);
+/** Map pin text: "Ģimene" / "A un L". Both places are paid for, so no prices. */
+export const pinLabel = (s: Stay, t: I18n["t"]) => t(s.who === "family" ? "pin.family" : "pin.couple");
 
 export const hasSpot = (s: Stay): s is Stay & { lat: number; lng: number } => s.lat != null && s.lng != null;
 
@@ -34,21 +33,19 @@ export function useGroups(trip: PublicTrip) {
 
 /** Map pins for the places that have a spot */
 export function usePins(stays: Stay[], group: (who: Who) => string) {
-  const { t, tn } = useI18n();
+  const { t } = useI18n();
   const pins: StayPin[] = stays.filter(hasSpot).map((s) => {
-    const p = s.price;
     return {
       id: s.id,
       lat: s.lat,
       lng: s.lng,
-      label: pinLabel(s),
+      label: pinLabel(s, t),
       group: s.who,
       booked: s.booked,
       driveMin: s.driveMin,
       title: [
         s.name,
         group(s.who),
-        p && (p.estimate ? t("stay.approx", { amount: eur(p.total) }) : eur(p.total)),
         s.booked ? t("stay.booked") : "",
       ]
         .filter(Boolean)
@@ -56,7 +53,7 @@ export function usePins(stays: Stay[], group: (who: Who) => string) {
       preview: {
         img: s.photos?.[0],
         name: s.name,
-        total: p ? tn("stay.totalFor", NIGHTS, { amount: pinLabel(s) }) : s.area,
+        total: s.area,
       },
     };
   });

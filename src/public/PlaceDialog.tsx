@@ -1,7 +1,5 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import { BedDouble, Building2, Car, ChevronLeft, ChevronRight, CircleCheck, ExternalLink, Footprints, ImageOff, MapPin, Users, Waves, X } from "lucide-react";
-import { eur } from "@/lib/budget";
-import { NIGHTS } from "@/lib/trip-data";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { mapsUrl, pinLabel, type Stay } from "./stay-format";
@@ -33,30 +31,6 @@ function Placeholder({ area, label, small, className }: { area: string; label: s
       <span className="flex items-center gap-1.5 text-base text-muted">
         <ImageOff className="h-4 w-4" aria-hidden /> {label}
       </span>
-    </div>
-  );
-}
-
-/** 7-night total and per night. No per-person split. */
-export function PriceInfo({ stay, compact }: { stay: Stay; compact?: boolean }) {
-  const { t, tn } = useI18n();
-  const p = stay.price;
-  if (!p) return null;
-  const rows: [string, number][] = [
-    [tn("price.total", NIGHTS), p.total],
-    [t("price.perNight"), p.perNight],
-  ];
-  return (
-    <div className={cn("rounded-2xl bg-soft", compact ? "p-4" : "p-5")}>
-      <dl className="divide-y divide-line">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex items-baseline justify-between gap-3 py-1.5">
-            <dt>{k}</dt>
-            <dd className="text-xl font-extrabold tabular-nums">{eur(v)}</dd>
-          </div>
-        ))}
-      </dl>
-      {p.estimate && <p className="mt-2 text-base text-muted">{t("price.estimate")}</p>}
     </div>
   );
 }
@@ -317,7 +291,7 @@ function Details({ stay: s, titleId, names }: { stay: Stay; titleId: string; nam
   const listing = /booking\.com$/.test(host) ? t("place.openBooking") : /airbnb\./.test(host) ? t("place.openAirbnb") : t("stay.listing");
   const pin =
     s.lat != null && s.lng != null
-      ? JSON.stringify([{ id: s.id, lat: s.lat, lng: s.lng, label: pinLabel(s), group: s.who, booked: s.booked, title: s.name, driveMin: s.driveMin }])
+      ? JSON.stringify([{ id: s.id, lat: s.lat, lng: s.lng, label: pinLabel(s, t), group: s.who, booked: s.booked, title: s.name, driveMin: s.driveMin }])
       : null;
   const facts: [ReactNode, string][] = [];
   if (s.seaMin != null && s.seaMin > 0) facts.push([<Waves key="s" className="h-6 w-6" />, tn("stay.sea", s.seaMin)]);
@@ -340,8 +314,6 @@ function Details({ stay: s, titleId, names }: { stay: Stay; titleId: string; nam
           </span>
         </p>
       </div>
-
-      <PriceInfo stay={s} />
 
       {s.url && (
         <a
