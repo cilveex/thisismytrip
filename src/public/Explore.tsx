@@ -4,7 +4,7 @@ import type { PublicTrip } from "@/lib/public-trip";
 import { isTouch } from "@/lib/device";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { fromHome, isNear, mapsSearch, PLACES, type Home, type Place, type PlaceKind } from "./places";
+import { fromHome, mapsSearch, PLACES, type Home, type Place, type PlaceKind } from "./places";
 import { mapsUrl, sortStays, useGroups } from "./stay-format";
 
 const ExploreMap = lazy(() => import("./ExploreMap"));
@@ -40,8 +40,8 @@ export function Explore({ trip }: { trip: PublicTrip }) {
   const shown = (kind === "all" ? PLACES : PLACES.filter((p) => p.kind === kind))
     .map((p) => ({ p, m: fromHome(p, homes) }))
     .sort((a, b) => KINDS.indexOf(a.p.kind) - KINDS.indexOf(b.p.kind) || a.m - b.m);
+  const airportMin = trip.stays.find((s) => s.booked && s.who === "family")?.driveMin ?? trip.stays.find((s) => s.booked)?.driveMin;
   // Sights are mostly far away: show them all. Otherwise open on the neighbourhood.
-  const anyFar = shown.some(({ p }) => !isNear(p, homes));
   const frame = kind === "sight" || island ? "all" : "near";
 
   const pick = (k: PlaceKind | "all") => {
@@ -104,12 +104,13 @@ export function Explore({ trip }: { trip: PublicTrip }) {
           <ExploreMap
             places={shown.map(({ p }) => p)}
             homes={homes}
+            airportMin={airportMin}
             frame={frame}
             focus={focus}
             className="h-full border-y md:rounded-[var(--radius-card)] md:border"
           />
         </Suspense>
-        {kind !== "sight" && anyFar && (
+        {kind !== "sight" && (
           <button
             type="button"
             onClick={() => setIsland((v) => !v)}

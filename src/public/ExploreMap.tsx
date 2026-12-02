@@ -3,6 +3,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { isTouch } from "@/lib/device";
 import { gateWheelZoom, zoomKeyLabel } from "@/lib/map-zoom";
+import { AIRPORT } from "@/lib/trip-data";
 import { useI18n } from "./i18n";
 import { BEACH, isNear, mapsSearch, type Home, type Place, type PlaceKind } from "./places";
 
@@ -15,6 +16,8 @@ const KIND_ICON: Record<PlaceKind, string> = {
   sight: svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
 };
 const HOUSE = svg('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', 15);
+const PLANE = svg('<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>', 22);
+const AIRPORT_MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Aeropuerto de Tenerife Sur");
 const EXT = svg('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>');
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -23,24 +26,28 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 /**
  * One map for everything: the two apartments as labelled house pins, and round icon pins for
  * cafés, restaurants and sights. Tapping a pin opens a popup with the photo, a short note and a
- * Google Maps button. `frame` "near" opens on the apartments' neighbourhood, "all" on every pin.
+ * Google Maps button. Tenerife South airport is always on the map, with the drive time when known.
+ * `frame` "near" opens on the apartments' neighbourhood, "all" on every pin and the airport.
  * One finger scrolls the page; two fingers move the map.
  * `focus` opens one place's popup and centres it; bump `n` to do it again for the same place.
  */
 export default function ExploreMap({
   places,
   homes,
+  airportMin,
   frame,
   focus,
   className,
 }: {
   places: Place[];
   homes: Home[];
+  /** Drive from the apartments to the airport, minutes */
+  airportMin?: number;
   frame: "near" | "all";
   focus: { id: string; n: number } | null;
   className?: string;
 }) {
-  const { t, lang } = useI18n();
+  const { t, tn, lang } = useI18n();
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -103,12 +110,26 @@ export default function ExploreMap({
   };
 
   // Pins: redrawn when the filter or the language changes
-  const pinsKey = places.map((p) => p.id).join() + "|" + JSON.stringify(homes) + "|" + lang;
+  const pinsKey = places.map((p) => p.id).join() + "|" + JSON.stringify(homes) + "|" + airportMin + "|" + lang;
   useEffect(() => {
     const g = layerRef.current;
     if (!g) return;
     g.clearLayers();
     markers.current.clear();
+
+    const airportName = `${t("map.airport")} (${AIRPORT.code})`;
+    const plane = L.divIcon({ className: "", html: `<div class="pin pin-tfs">${PLANE}</div>`, iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -18] });
+    const ap = L.marker([AIRPORT.lat, AIRPORT.lng], { icon: plane, title: airportName, zIndexOffset: -100 })
+      .bindTooltip(esc(t("map.airport")), { permanent: true, direction: "bottom", offset: [0, 18], className: "tip-airport" })
+      .bindPopup(
+        `<div class="ex-pop"><div class="ex-pop-body"><p class="ex-pop-name">${esc(airportName)}</p>` +
+          (airportMin ? `<p class="ex-pop-note">${esc(tn("stay.drive", airportMin))}</p>` : "") +
+          mapsButton(AIRPORT_MAPS) +
+          `</div></div>`,
+        { maxWidth: 280, minWidth: 240, className: "ex-popup", autoPanPadding: [16, 16] },
+      )
+      .addTo(g);
+    keyboardable(ap, airportName);
 
     for (const h of homes) {
       const icon = L.divIcon({
@@ -167,9 +188,10 @@ export default function ExploreMap({
     if (!map) return;
     const near = places.filter((p) => isNear(p, homes));
     const shown = frame === "near" && near.length ? near : places;
-    const spots = [...shown, ...homes].map((x) => L.latLng(x.lat, x.lng));
+    const spots = [...shown, ...homes, ...(frame === "all" ? [AIRPORT] : [])].map((x) => L.latLng(x.lat, x.lng));
     if (!spots.length) return;
-    map.fitBounds(L.latLngBounds(spots), { padding: [40, 40], maxZoom: 16, animate: !reducedMotion() });
+    // More room on top for the "Whole island" button, and below for the airport's label
+    map.fitBounds(L.latLngBounds(spots), { paddingTopLeft: [40, 72], paddingBottomRight: [40, 48], maxZoom: 16, animate: !reducedMotion() });
     // frameKey stands in for places, homes and frame
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frameKey]);
