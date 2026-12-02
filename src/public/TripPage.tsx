@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Briefcase, CalendarPlus, Car, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
+import { Binoculars, Briefcase, CalendarPlus, Car, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
 import { usePublicTrip } from "@/lib/public-store";
 import type { PublicTrip } from "@/lib/public-trip";
 import { hasTime, leaveAt, meetAt } from "@/lib/flights";
@@ -10,6 +10,7 @@ import { DEPARTURE, NIGHTS, type Flight } from "@/lib/trip-data";
 import { cn } from "@/lib/cn";
 import { I18nProvider } from "./I18nProvider";
 import { Stays } from "./Stays";
+import { Explore } from "./Explore";
 import { AreaGallery } from "./AreaGallery";
 import { AREA_PHOTOS } from "@/lib/area-photos";
 import { isKey, useI18n, type Lang } from "./i18n";
@@ -19,6 +20,7 @@ const SECTIONS = [
   { id: "stay", key: "nav.stay" },
   { id: "why", key: "nav.why" },
   { id: "days", key: "nav.days" },
+  { id: "explore", key: "nav.explore" },
   { id: "budget", key: "nav.budget" },
   { id: "info", key: "nav.info" },
 ] as const;
@@ -66,6 +68,7 @@ function Page() {
             <StaySection trip={trip} />
             {hasWhy(trip) && <Why trip={trip} />}
             <Days trip={trip} />
+            <ExploreSection trip={trip} />
             <Costs />
             {trip.goodToKnow.length > 0 && <GoodToKnow trip={trip} />}
           </div>
@@ -548,6 +551,17 @@ function Days({ trip }: { trip: PublicTrip }) {
           );
         })}
       </ol>
+    </Section>
+  );
+}
+
+/* ---------------- What to see and where to eat ---------------- */
+
+function ExploreSection({ trip }: { trip: PublicTrip }) {
+  const { t } = useI18n();
+  return (
+    <Section id="explore" title={t("explore.title")} icon={<Binoculars className="h-6 w-6" />}>
+      <Explore trip={trip} />
     </Section>
   );
 }

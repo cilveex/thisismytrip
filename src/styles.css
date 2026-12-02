@@ -709,3 +709,135 @@ dialog.compare-dialog[open] {
   font-weight: 700;
   text-align: center;
 }
+
+/* ---------- What to see and where to eat ---------- */
+.ex-cafe {
+  background: #7a4e2d;
+}
+.ex-food {
+  background: #b8432a;
+}
+.ex-sight {
+  background: #3e6b48;
+}
+.ex-text-cafe {
+  color: #7a4e2d;
+}
+.ex-text-food {
+  color: #b8432a;
+}
+.ex-text-sight {
+  color: #3e6b48;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ex-text-cafe { color: #d6a87e; }
+  :root:not([data-theme="light"]) .ex-text-food { color: #e8866b; }
+  :root:not([data-theme="light"]) .ex-text-sight { color: #82bb8e; }
+}
+:root[data-theme="dark"] .ex-text-cafe { color: #d6a87e; }
+:root[data-theme="dark"] .ex-text-food { color: #e8866b; }
+:root[data-theme="dark"] .ex-text-sight { color: #82bb8e; }
+.ex-pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+.leaflet-marker-icon:focus-visible .ex-pin {
+  box-shadow: 0 0 0 3px #1d2428, 0 0 0 6px #fff;
+}
+.ex-home {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 9px;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  font: 800 13px/1.4 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+}
+.ex-home-family {
+  background: #1f5f8b;
+  color: #fff;
+}
+.ex-home-couple {
+  background: #f2c230;
+  color: #1d2428;
+}
+.ex-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+.ex-popup .leaflet-popup-tip {
+  background: var(--card);
+}
+.ex-popup .leaflet-popup-content {
+  margin: 0;
+  width: 260px !important;
+  font: 16px/1.4 var(--font-sans);
+}
+.ex-popup a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: rgb(29 36 40 / 70%);
+  color: #fff;
+  font: 22px/30px var(--font-sans);
+}
+.ex-pop {
+  position: relative;
+}
+.ex-pop-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--soft);
+}
+.ex-pop-credit {
+  display: block;
+  padding: 2px 12px 0;
+  font-size: 11px;
+  color: var(--muted) !important;
+}
+.ex-pop-body {
+  padding: 8px 14px 14px;
+}
+.ex-pop .ex-pop-body p {
+  margin: 0;
+}
+.ex-pop-kind {
+  font-size: 13px;
+  font-weight: 700;
+}
+.ex-pop .ex-pop-body .ex-pop-name {
+  margin-top: 2px;
+  font: 800 19px/1.2 var(--font-display);
+}
+.ex-pop .ex-pop-body .ex-pop-note {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.ex-pop-maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--on-primary) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
