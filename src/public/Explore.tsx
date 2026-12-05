@@ -54,6 +54,9 @@ export function Explore({ trip }: { trip: PublicTrip }) {
     mapBox.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   };
 
+  // No places yet: just the map with the apartments and the airport
+  const hasPlaces = PLACES.length > 0;
+
   const chip = (on: boolean) =>
     cn(
       "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 font-bold whitespace-nowrap",
@@ -62,11 +65,12 @@ export function Explore({ trip }: { trip: PublicTrip }) {
 
   return (
     <>
-      <p className="mb-5 text-xl">{t("explore.intro")}</p>
+      {hasPlaces && <p className="mb-5 text-xl">{t("explore.intro")}</p>}
 
       <div
         role="group"
         aria-label={t("explore.filter")}
+        hidden={!hasPlaces}
         className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         <button type="button" aria-pressed={kind === "all"} onClick={() => pick("all")} className={chip(kind === "all")}>
@@ -127,7 +131,7 @@ export function Explore({ trip }: { trip: PublicTrip }) {
         </p>
       )}
 
-      <ul aria-label={t("explore.list")} className="mt-6 grid gap-4 md:grid-cols-2">
+      <ul aria-label={t("explore.list")} hidden={!hasPlaces} className="mt-6 grid gap-4 md:grid-cols-2">
         {shown.map(({ p, m }) => (
           <li key={p.id} className="flex">
             <PlaceCard place={p} metres={m} onShow={() => showOnMap(p.id)} />

@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { I18nProvider } from "./I18nProvider";
 import { Stays } from "./Stays";
 import { Explore } from "./Explore";
+import { PLACES } from "./places";
 import { Weather } from "./Weather";
 import { AreaGallery } from "./AreaGallery";
 import { AREA_PHOTOS } from "@/lib/area-photos";
@@ -45,7 +46,8 @@ function Page() {
   const { t } = useI18n();
   const sections = SECTIONS.filter(
     (s) => (s.id !== "info" || !!trip?.goodToKnow.length) &&
-      (s.id !== "why" || hasWhy(trip)) && (s.id !== "weather" || tripPhase() !== "after"),
+      (s.id !== "why" || hasWhy(trip)) && (s.id !== "weather" || tripPhase() !== "after") &&
+      (s.id !== "explore" || PLACES.length > 0),
   );
 
   return (
@@ -69,7 +71,7 @@ function Page() {
             <Flights trip={trip} />
             {tripPhase() !== "after" && <WeatherSection />}
             <StaySection trip={trip} />
-            <ExploreSection trip={trip} />
+            {PLACES.length > 0 && <ExploreSection trip={trip} />}
             {hasWhy(trip) && <Why trip={trip} />}
             <Days trip={trip} />
             <Costs />
@@ -509,6 +511,12 @@ function StaySection({ trip }: { trip: PublicTrip }) {
   return (
     <Section id="stay" title={t("stay.title")} icon={<MapPin className="h-6 w-6" />}>
       {stays.length ? <Stays trip={{ ...trip, stays }} /> : <p className="text-xl">{t("stay.none")}</p>}
+      {/* No places to see yet: the map (apartments and airport) sits here instead of in its own section */}
+      {PLACES.length === 0 && (
+        <div className="mt-8">
+          <Explore trip={{ ...trip, stays }} />
+        </div>
+      )}
     </Section>
   );
 }
