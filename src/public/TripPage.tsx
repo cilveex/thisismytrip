@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Binoculars, Briefcase, CalendarPlus, Car, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
+import { Binoculars, Briefcase, CalendarPlus, Car, CloudSun, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
 import { usePublicTrip } from "@/lib/public-store";
 import type { PublicTrip } from "@/lib/public-trip";
 import { hasTime, leaveAt, meetAt } from "@/lib/flights";
@@ -11,12 +11,14 @@ import { cn } from "@/lib/cn";
 import { I18nProvider } from "./I18nProvider";
 import { Stays } from "./Stays";
 import { Explore } from "./Explore";
+import { Weather } from "./Weather";
 import { AreaGallery } from "./AreaGallery";
 import { AREA_PHOTOS } from "@/lib/area-photos";
 import { isKey, useI18n, type Lang } from "./i18n";
 
 const SECTIONS = [
   { id: "flights", key: "nav.flights" },
+  { id: "weather", key: "nav.weather" },
   { id: "stay", key: "nav.stay" },
   { id: "explore", key: "nav.explore" },
   { id: "why", key: "nav.why" },
@@ -43,7 +45,7 @@ function Page() {
   const { t } = useI18n();
   const sections = SECTIONS.filter(
     (s) => (s.id !== "info" || !!trip?.goodToKnow.length) &&
-      (s.id !== "why" || hasWhy(trip)),
+      (s.id !== "why" || hasWhy(trip)) && (s.id !== "weather" || tripPhase() !== "after"),
   );
 
   return (
@@ -65,6 +67,7 @@ function Page() {
         ) : (
           <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">
             <Flights trip={trip} />
+            {tripPhase() !== "after" && <WeatherSection />}
             <StaySection trip={trip} />
             <ExploreSection trip={trip} />
             {hasWhy(trip) && <Why trip={trip} />}
@@ -484,6 +487,17 @@ function shiftZone(depart: string, fromCode: string, arrive: string, toCode: str
   const d = new Date(arrive.slice(0, 16) + ":00Z");
   d.setUTCMinutes(d.getUTCMinutes() + (a - b));
   return d.toISOString().slice(0, 16);
+}
+
+/* ---------------- Weather ---------------- */
+
+function WeatherSection() {
+  const { t } = useI18n();
+  return (
+    <Section id="weather" title={t("wx.title")} icon={<CloudSun className="h-6 w-6" />}>
+      <Weather />
+    </Section>
+  );
 }
 
 /* ---------------- Stays ---------------- */
