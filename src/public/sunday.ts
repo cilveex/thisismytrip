@@ -25,16 +25,13 @@ export interface Stop {
 }
 
 const ARCHIPENQUE: Stop = { n: 1, kind: "view", name: "Mirador de Archipenque", lat: 28.24047, lng: -16.83689, leg: "there", maps: "Mirador de Archipenque, Puerto de Santiago" };
-const CHERFE: Stop = { n: 2, kind: "view", name: "Mirador de Cherfe", lat: 28.299705, lng: -16.82397, leg: "there", maps: "Mirador de Cherfe, Santiago del Teide" };
+const MASCA: Stop = { n: 2, kind: "view", name: "Mirador de la Aldea de Masca", lat: 28.30549, lng: -16.84013, leg: "there", maps: "Mirador de la Aldea de Masca, Masca" };
 const GARACHICO: Stop = { n: 3, kind: "coffee", name: "Garachico", lat: 28.37318, lng: -16.76463, leg: "there", maps: "Plaza de la Libertad, Garachico" };
 const LORO: Stop = { n: 4, kind: "park", name: "Loro Parque", lat: 28.40863, lng: -16.56432, leg: "park", maps: "Loro Parque, Puerto de la Cruz" };
 const OROTAVA: Stop = { n: 5, kind: "town", name: "La Orotava", lat: 28.39061, lng: -16.52338, leg: "back", maps: "Plaza de la Constitución, La Orotava" };
 const SAN_PEDRO: Stop = { n: 6, kind: "view", name: "Mirador de San Pedro", lat: 28.39576, lng: -16.59402, leg: "back", maps: "Mirador de San Pedro, Los Realejos" };
 
-export const STOPS: Stop[] = [ARCHIPENQUE, CHERFE, GARACHICO, LORO, OROTAVA, SAN_PEDRO];
-
-/** Keeps the Cherfe → Garachico leg on the main road (TF-82); left alone, Google may pick the Masca hairpins */
-export const ERJOS = { lat: 28.32761, lng: -16.8044 };
+export const STOPS: Stop[] = [ARCHIPENQUE, MASCA, GARACHICO, LORO, OROTAVA, SAN_PEDRO];
 
 export interface Link {
   label: L;
@@ -60,8 +57,8 @@ export type Step =
   | { type: "park" };
 
 export const SUMMARY = {
-  there: { min: 110, km: 73 },
-  park: { from: "12:00", to: "16:00" },
+  there: { min: 130, km: 73 },
+  park: { from: "12:20", to: "16:00" },
   back: { min: 95, km: 64 },
   home: "18:40",
 };
@@ -70,11 +67,11 @@ export const SUMMARY = {
 export const PARK_STEPS: Step[] = [
   {
     type: "note",
-    time: "12:10",
-    title: { lv: "Iekšā parkā. Agras pusdienas", en: "Inside the park. Early lunch" },
+    time: "12:30",
+    title: { lv: "Iekšā parkā – uzreiz uz delfīniem", en: "Inside – straight to the dolphins" },
     text: {
-      lv: "Restorāni strādā no 11:00 līdz 16:30. Var ņemt līdzi arī savu ēdienu, parkā ir piknika vietas.",
-      en: "Restaurants are open 11:00–16:30. You can also bring your own food; there are picnic areas.",
+      lv: "Pusdienas pēc izrādes: restorāni strādā līdz 16:30. Var ņemt līdzi arī savu ēdienu, parkā ir piknika vietas.",
+      en: "Lunch after the show: restaurants are open until 16:30. You can also bring your own food; there are picnic areas.",
     },
   },
   {
@@ -90,7 +87,7 @@ export const PARK_STEPS: Step[] = [
   {
     type: "note",
     time: "13:20–15:00",
-    title: { lv: "Pastaiga pa parku", en: "Explore the park" },
+    title: { lv: "Pusdienas un pastaiga pa parku", en: "Lunch and explore the park" },
     text: {
       lv: "Pingvīni ar īstu sniegu (Planet Penguin), akvārijs ar haizivju tuneli, medūzas (AquaViva), gorillas, tīģeri, flamingo, papagaiļi un Katandra putnu mežs.",
       en: "Penguins with real snow (Planet Penguin), the aquarium with its shark tunnel, jellyfish (AquaViva), gorillas, tigers, flamingos, parrots and the Katandra Treetops aviary.",
@@ -155,38 +152,44 @@ export const STEPS: Step[] = [
   },
   {
     type: "drive",
-    min: 25,
-    km: 14,
+    min: 40,
+    km: 20,
     leg: "there",
-    via: { lv: "caur Tamaimo un Santiago del Teide (TF-82, TF-436)", en: "via Tamaimo and Santiago del Teide (TF-82, TF-436)" },
-    note: { lv: "Kalnu ceļš ar līkumiem.", en: "Winding mountain road." },
+    via: { lv: "caur Santiago del Teide un garām Mirador de Cherfe (TF-82, TF-436)", en: "via Santiago del Teide and past Mirador de Cherfe (TF-82, TF-436)" },
+    note: {
+      lv: "Aiz Santiago del Teide ceļš ir šaurs, ar serpentīniem. Brauciet lēni un palaidiet pretimbraucējus pie paplašinājumiem.",
+      en: "After Santiago del Teide the road is narrow, with hairpins. Go slowly and let oncoming cars pass at the wider spots.",
+    },
   },
   {
     type: "stop",
-    time: "09:40–09:55",
+    time: "09:55–10:20",
     n: 2,
-    title: { lv: "Mirador de Cherfe", en: "Mirador de Cherfe" },
+    title: { lv: "Mirador de la Aldea de Masca", en: "Mirador de la Aldea de Masca" },
     text: {
-      lv: "Galvenais rīta skats: Teno kalnu grēdas un skats uz Maskas pusi no gandrīz kilometra augstuma. Brauciet tikai līdz skatu vietai, lejā uz Masku nebrauciet – ceļš ir ļoti šaurs, busam nepiemērots. Atpakaļ caur Santiago del Teide.",
-      en: "The morning's big view: the Teno ridges and towards Masca from almost a kilometre up. Drive only to the viewpoint, not down to Masca – the road is very narrow, no place for the van. Back through Santiago del Teide.",
+      lv: "Skats uz Maskas ciematu: mājas uz šaura kalna izciļņa starp stāvām aizām, Teno kalni visapkārt. Pie ceļa ir dažas kafejnīcas.",
+      en: "The view over Masca village: houses on a narrow ridge between sheer gorges, the Teno mountains all around. A few cafés by the road.",
     },
     chair: {
-      lv: "Skatu vieta ir blakus stāvvietai.",
-      en: "The viewpoint is next to the parking.",
+      lv: "Skats ir no ceļa malas. Lejā ciematā ved stāvi pakāpieni – paliekam augšā. Stāvvietu ir maz, tāpēc labāk būt agri.",
+      en: "The view is from the roadside. Down in the village it's steep steps – we stay at the top. Parking is scarce, so earlier is better.",
     },
-    links: [{ label: { lv: "Par skatu vietu", en: "About the viewpoint" }, href: "https://visitsantiagodelteide.com/que-ver/que-ver-mirador-de-cherfe/" }],
+    links: [{ label: { lv: "Par Masku", en: "About Masca" }, href: "https://www.webtenerife.co.uk/what-see/towns-hamlets/masca.htm" }],
   },
   {
     type: "drive",
-    min: 45,
-    km: 31,
+    min: 50,
+    km: 26,
     leg: "there",
-    via: { lv: "caur Santiago del Teide, Erjos un El Tanque, lejā uz Garachico (TF-82, TF-421)", en: "via Santiago del Teide, Erjos and El Tanque, down to Garachico (TF-82, TF-421)" },
-    note: { lv: "Pēdējais posms lejā uz krastu ir stāvs, ar serpentīniem.", en: "The last stretch down to the coast is steep, with hairpins." },
+    via: {
+      lv: "tālāk uz ziemeļiem pāri Cruz de Hilda pārejai, caur El Palmar un Buenavista del Norte, tad gar krastu uz Garachico (TF-436, TF-42)",
+      en: "on north over the Cruz de Hilda pass, through El Palmar and Buenavista del Norte, then along the coast to Garachico (TF-436, TF-42)",
+    },
+    note: { lv: "Līdz El Palmar vēl šaurs un līkumains, tālāk vieglāk.", en: "Narrow and winding as far as El Palmar, easier after that." },
   },
   {
     type: "stop",
-    time: "10:40–11:20",
+    time: "11:10–11:45",
     n: 3,
     title: { lv: "Garachico: kafija", en: "Garachico: coffee" },
     text: {
@@ -211,7 +214,7 @@ export const STEPS: Step[] = [
   },
   {
     type: "stop",
-    time: "~11:55",
+    time: "~12:20",
     n: 4,
     title: { lv: "Loro Parque", en: "Loro Parque" },
     text: {
@@ -282,7 +285,7 @@ export const navThere = () =>
   "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" +
   gm(LORO.maps) +
   "&waypoints=" +
-  gm([ARCHIPENQUE, CHERFE, ERJOS, GARACHICO].map(pt).join("|"));
+  gm([ARCHIPENQUE, MASCA, GARACHICO].map(pt).join("|"));
 
 /** From Loro Parque through La Orotava and San Pedro to the apartment */
 export const navBack = (home: { lat: number; lng: number }) =>
