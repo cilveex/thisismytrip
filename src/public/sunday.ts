@@ -1,6 +1,6 @@
 /**
- * Sunday 13 December: Loro Parque, with viewpoints and coffee on the way there and the old town
- * and the green north coast on the way back. Written here, not in the planner.
+ * Sunday 13 December: Loro Parque, with viewpoints on the way there, and a drive through La Orotava,
+ * the green north coast and Garachico on the way back. Written here, not in the planner.
  *
  * Drive times: OpenStreetMap routing, padded for the mountain roads (the router is optimistic on
  * hairpins). Show times: loroparque.com "Plan your visit", checked 12 Dec 2026 – the board at the
@@ -26,12 +26,12 @@ export interface Stop {
 
 const ARCHIPENQUE: Stop = { n: 1, kind: "view", name: "Mirador de Archipenque", lat: 28.24047, lng: -16.83689, leg: "there", maps: "Mirador de Archipenque, Puerto de Santiago" };
 const MASCA: Stop = { n: 2, kind: "view", name: "Mirador de la Aldea de Masca", lat: 28.30549, lng: -16.84013, leg: "there", maps: "Mirador de la Aldea de Masca, Masca" };
-const GARACHICO: Stop = { n: 3, kind: "coffee", name: "Garachico", lat: 28.37318, lng: -16.76463, leg: "there", maps: "Plaza de la Libertad, Garachico" };
-const LORO: Stop = { n: 4, kind: "park", name: "Loro Parque", lat: 28.40863, lng: -16.56432, leg: "park", maps: "Loro Parque, Puerto de la Cruz" };
-const OROTAVA: Stop = { n: 5, kind: "town", name: "La Orotava", lat: 28.39061, lng: -16.52338, leg: "back", maps: "Plaza de la Constitución, La Orotava" };
-const SAN_PEDRO: Stop = { n: 6, kind: "view", name: "Mirador de San Pedro", lat: 28.39576, lng: -16.59402, leg: "back", maps: "Mirador de San Pedro, Los Realejos" };
+const LORO: Stop = { n: 3, kind: "park", name: "Loro Parque", lat: 28.40863, lng: -16.56432, leg: "park", maps: "Loro Parque, Puerto de la Cruz" };
+const OROTAVA: Stop = { n: 4, kind: "town", name: "La Orotava", lat: 28.39061, lng: -16.52338, leg: "back", maps: "Plaza de la Constitución, La Orotava" };
+const SAN_PEDRO: Stop = { n: 5, kind: "view", name: "Mirador de San Pedro", lat: 28.39576, lng: -16.59402, leg: "back", maps: "Mirador de San Pedro, Los Realejos" };
+const GARACHICO: Stop = { n: 6, kind: "coffee", name: "Garachico", lat: 28.37318, lng: -16.76463, leg: "back", maps: "Plaza de la Libertad, Garachico" };
 
-export const STOPS: Stop[] = [ARCHIPENQUE, MASCA, GARACHICO, LORO, OROTAVA, SAN_PEDRO];
+export const STOPS: Stop[] = [ARCHIPENQUE, MASCA, LORO, OROTAVA, SAN_PEDRO, GARACHICO];
 
 export interface Link {
   label: L;
@@ -57,21 +57,31 @@ export type Step =
   | { type: "park" };
 
 export const SUMMARY = {
-  there: { min: 130, km: 73 },
-  park: { from: "12:20", to: "16:00" },
-  back: { min: 95, km: 64 },
-  home: "18:40",
+  there: { min: 110, km: 66 },
+  park: { from: "11:30", to: "16:00" },
+  back: { min: 115, km: 77 },
+  home: "19:15",
 };
 
 /** In the park, in order. Shows: orcas and dolphins are the ones we came for. */
 export const PARK_STEPS: Step[] = [
   {
-    type: "note",
-    time: "12:30",
-    title: { lv: "Iekšā parkā – uzreiz uz delfīniem", en: "Inside – straight to the dolphins" },
+    type: "show",
+    time: "11:55",
+    optional: true,
+    title: { lv: "Orkas", en: "Orcas" },
     text: {
-      lv: "Pusdienas pēc izrādes: restorāni strādā līdz 16:30. Var ņemt līdzi arī savu ēdienu, parkā ir piknika vietas.",
-      en: "Lunch after the show: restaurants are open until 16:30. You can also bring your own food; there are picnic areas.",
+      lv: "Ja esat iekšā līdz ~11:40, var paspēt arī šo. Ja ne – nekas, orkas vēlreiz 15:15.",
+      en: "If you're inside by about 11:40, you can catch this one too. If not, no matter: orcas again at 15:15.",
+    },
+  },
+  {
+    type: "note",
+    time: "12:00",
+    title: { lv: "Agras pusdienas", en: "Early lunch" },
+    text: {
+      lv: "Restorāni strādā no 11:00 līdz 16:30. Var ņemt līdzi arī savu ēdienu, parkā ir piknika vietas.",
+      en: "Restaurants are open 11:00–16:30. You can also bring your own food; there are picnic areas.",
     },
   },
   {
@@ -87,7 +97,7 @@ export const PARK_STEPS: Step[] = [
   {
     type: "note",
     time: "13:20–15:00",
-    title: { lv: "Pusdienas un pastaiga pa parku", en: "Lunch and explore the park" },
+    title: { lv: "Pastaiga pa parku", en: "Explore the park" },
     text: {
       lv: "Pingvīni ar īstu sniegu (Planet Penguin), akvārijs ar haizivju tuneli, medūzas (AquaViva), gorillas, tīģeri, flamingo, papagaiļi un Katandra putnu mežs.",
       en: "Penguins with real snow (Planet Penguin), the aquarium with its shark tunnel, jellyfish (AquaViva), gorillas, tigers, flamingos, parrots and the Katandra Treetops aviary.",
@@ -109,8 +119,8 @@ export const PARK_STEPS: Step[] = [
     must: true,
     title: { lv: "Orkas", en: "Orcas" },
     text: {
-      lv: "Pēdējā orku izrāde šajā dienā (uz 11:55 nepaspējam). Esiet Orca Ocean ap 15:00.",
-      en: "The last orca show of the day (we can't make 11:55). Be at Orca Ocean by about 15:00.",
+      lv: "Pēdējā orku izrāde šajā dienā. Esiet Orca Ocean ap 15:00.",
+      en: "The last orca show of the day. Be at Orca Ocean by about 15:00.",
     },
   },
   {
@@ -178,44 +188,19 @@ export const STEPS: Step[] = [
   },
   {
     type: "drive",
-    min: 50,
-    km: 26,
+    min: 65,
+    km: 44,
     leg: "there",
     via: {
-      lv: "tālāk uz ziemeļiem pāri Cruz de Hilda pārejai, caur El Palmar un Buenavista del Norte, tad gar krastu uz Garachico (TF-436, TF-42)",
-      en: "on north over the Cruz de Hilda pass, through El Palmar and Buenavista del Norte, then along the coast to Garachico (TF-436, TF-42)",
+      lv: "atpakaļ caur Santiago del Teide, tad pāri Erjos un caur Icod de los Vinos uz ziemeļu krastu (TF-436, TF-82, TF-5)",
+      en: "back through Santiago del Teide, then over Erjos and via Icod de los Vinos to the north coast (TF-436, TF-82, TF-5)",
     },
-    note: { lv: "Līdz El Palmar vēl šaurs un līkumains, tālāk vieglāk.", en: "Narrow and winding as far as El Palmar, easier after that." },
+    note: { lv: "Līdz Santiago del Teide vēl šaurs, tālāk lieli ceļi.", en: "Narrow as far as Santiago del Teide, main roads after that." },
   },
   {
     type: "stop",
-    time: "11:10–11:45",
+    time: "~11:25",
     n: 3,
-    title: { lv: "Garachico: kafija", en: "Garachico: coffee" },
-    text: {
-      lv: "Kafija El Parranda – mazā kanāriešu bārā (Calle Martín de Andújar, 1). Ja gribas galdiņu pašā vecajā laukumā, blakus ir Kiosco Plaza La Libertad. Šoferim: cortado vai barraquito sin licor (bez liķiera). Ja ir vēl 10 minūtes, aizejiet no laukuma līdz Castillo de San Miguel un paskatieties uz El Caletón lavas baseiniem no krastmalas.",
-      en: "Coffee at El Parranda, a small Canarian bar (Calle Martín de Andújar, 1). For a table right on the old square, Kiosco Plaza La Libertad is next door. For the driver: cortado, or barraquito sin licor (no liqueur). With 10 minutes more, walk from the square to Castillo de San Miguel and look at the El Caletón lava pools from the seafront.",
-    },
-    chair: {
-      lv: "Vecpilsēta un krastmala ir līdzenas – ar ratiņkrēslu ērti. Kioskam laukumā ir galdiņi ārā.",
-      en: "The old town and the seafront are flat – easy with the wheelchair. The kiosk on the square has outdoor tables.",
-    },
-    links: [
-      { label: { lv: "El Parranda", en: "El Parranda" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Cafetería Bodegón El Parranda, Garachico") },
-      { label: { lv: "Kiosks laukumā", en: "Kiosk on the square" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Kiosco Plaza La Libertad, Garachico") },
-    ],
-  },
-  {
-    type: "drive",
-    min: 35,
-    km: 25,
-    leg: "there",
-    via: { lv: "gar ziemeļu krastu caur Icod de los Vinos (TF-42, TF-5)", en: "along the north coast via Icod de los Vinos (TF-42, TF-5)" },
-  },
-  {
-    type: "stop",
-    time: "~12:20",
-    n: 4,
     title: { lv: "Loro Parque", en: "Loro Parque" },
     text: {
       lv: "Parka stāvvieta: €7 dienā (iepriekš rezervēt nevar). Parks atvērts 9:30–17:30.",
@@ -231,27 +216,23 @@ export const STEPS: Step[] = [
   { type: "drive", min: 15, km: 9, leg: "back", via: { lv: "uz La Orotava (TF-5, TF-320)", en: "to La Orotava (TF-5, TF-320)" } },
   {
     type: "stop",
-    time: "16:15–17:00",
-    n: 5,
-    title: { lv: "La Orotava: vecpilsēta", en: "La Orotava: old town" },
+    time: "16:15–16:35",
+    n: 4,
+    title: { lv: "La Orotava: izbraucam cauri vecpilsētai", en: "La Orotava: a drive through the old town" },
     text: {
-      lv: "Plaza de la Constitución ar skatu pār ieleju uz okeānu, Iglesia de la Concepción un Casa de los Balcones ar kokgrebumu balkoniem.",
-      en: "Plaza de la Constitución with its view down the valley to the ocean, Iglesia de la Concepción, and Casa de los Balcones with its carved wooden balconies.",
-    },
-    chair: {
-      lv: "Ielas ir stāvas un bruģētas. Ar ratiņkrēslu ērtāk palikt pie Plaza de la Constitución (skats un soliņi), kamēr pārējie aiziet lejā līdz Casa de los Balcones (~5 min).",
-      en: "The streets are steep and cobbled. With the wheelchair, it's easier to stay at Plaza de la Constitución (view and benches) while the others walk down to Casa de los Balcones (~5 min).",
+      lv: "Nekāpjam ārā – lēnām izbraucam pa vecpilsētas ielām ap Plaza de la Constitución, Iglesia de la Concepción un Casa de los Balcones ar kokgrebumu balkoniem. No laukuma skats pār ieleju uz okeānu. Šoferim: ielas ir šauras, stāvas un bruģētas, daudzas ir vienvirziena – sekojiet zīmēm, nevis tikai navigācijai.",
+      en: "We stay in the car and drive slowly through the old-town streets around Plaza de la Constitución, Iglesia de la Concepción and Casa de los Balcones with its carved wooden balconies. The square looks down the valley to the ocean. For the driver: the streets are narrow, steep and cobbled, many one-way – follow the signs, not just the sat-nav.",
     },
   },
   { type: "drive", min: 15, km: 8, leg: "back", via: { lv: "uz rietumiem pa TF-5", en: "west on the TF-5" } },
   {
     type: "stop",
-    time: "17:15–17:35",
-    n: 6,
+    time: "16:50–17:05",
+    n: 5,
     title: { lv: "Mirador de San Pedro", en: "Mirador de San Pedro" },
     text: {
-      lv: "Zaļā ziemeļu piekraste no augšas: palmas, banānu lauki un okeāns. Ja visi ir noguruši, šo var izlaist – tad mājās ap 18:15.",
-      en: "The green north coast from above: palms, banana fields and the ocean. If everyone's tired, skip it – home by about 18:15.",
+      lv: "Zaļā ziemeļu piekraste no augšas: palmas, banānu lauki un okeāns. Īsa pietura – ja visi noguruši, var izlaist.",
+      en: "The green north coast from above: palms, banana fields and the ocean. A short stop – skip it if everyone's tired.",
     },
     chair: {
       lv: "Skats ir pie stāvvietas. Taka lejā uz Rambla de Castro ir stāva – to izlaidiet.",
@@ -260,18 +241,43 @@ export const STEPS: Step[] = [
   },
   {
     type: "drive",
-    min: 65,
-    km: 47,
+    min: 30,
+    km: 20,
     leg: "back",
-    via: { lv: "caur Icod de los Vinos, El Tanque un Santiago del Teide (TF-82)", en: "via Icod de los Vinos, El Tanque and Santiago del Teide (TF-82)" },
+    via: { lv: "gar ziemeļu krastu caur Icod de los Vinos (TF-5, TF-42)", en: "along the north coast via Icod de los Vinos (TF-5, TF-42)" },
+  },
+  {
+    type: "stop",
+    time: "17:35–18:20",
+    n: 6,
+    title: { lv: "Garachico", en: "Garachico" },
+    text: {
+      lv: "Pastaiga pa krastmalu līdz Castillo de San Miguel un El Caletón lavas baseiniem, saulriets virs okeāna ap 18:10. Kafija vai uzkoda El Parranda – mazā kanāriešu bārā (Calle Martín de Andújar, 1) – vai pie kioska ar galdiņiem vecajā laukumā (Plaza de la Libertad). Šoferim: cortado vai barraquito sin licor (bez liķiera).",
+      en: "A walk along the seafront to Castillo de San Miguel and the El Caletón lava pools, sunset over the ocean about 18:10. Coffee or a snack at El Parranda, a small Canarian bar (Calle Martín de Andújar, 1), or at the kiosk with tables on the old square (Plaza de la Libertad). For the driver: cortado, or barraquito sin licor (no liqueur).",
+    },
+    chair: {
+      lv: "Vecpilsēta un krastmala ir līdzenas – ar ratiņkrēslu ērti.",
+      en: "The old town and the seafront are flat – easy with the wheelchair.",
+    },
+    links: [
+      { label: { lv: "El Parranda", en: "El Parranda" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Cafetería Bodegón El Parranda, Garachico") },
+      { label: { lv: "Kiosks laukumā", en: "Kiosk on the square" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Kiosco Plaza La Libertad, Garachico") },
+    ],
+  },
+  {
+    type: "drive",
+    min: 55,
+    km: 40,
+    leg: "back",
+    via: { lv: "caur Icod de los Vinos, El Tanque un Santiago del Teide (TF-42, TF-82)", en: "via Icod de los Vinos, El Tanque and Santiago del Teide (TF-42, TF-82)" },
     note: {
-      lv: "Saule riet ap 18:10, pēdējā pusstunda būs krēslā pa kalnu ceļu – brauciet mierīgi.",
-      en: "Sunset is about 18:10; the last half hour is dusk on the mountain road – take it easy.",
+      lv: "Jau tumsā pa kalnu ceļu – brauciet mierīgi.",
+      en: "In the dark on the mountain road – take it easy.",
     },
   },
   {
     type: "stop",
-    time: "~18:40",
+    time: "~19:15",
     title: { lv: "Mājās", en: "Home" },
     text: { lv: "Puerto de Santiago.", en: "Puerto de Santiago." },
   },
@@ -280,18 +286,18 @@ export const STEPS: Step[] = [
 const gm = (q: string) => encodeURIComponent(q);
 const pt = (p: { lat: number; lng: number }) => `${p.lat},${p.lng}`;
 
-/** Turn-by-turn in Google Maps from where you are, through the morning stops, to Loro Parque */
+/** Turn-by-turn in Google Maps from where you are, through the morning viewpoints, to Loro Parque */
 export const navThere = () =>
   "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" +
   gm(LORO.maps) +
   "&waypoints=" +
-  gm([ARCHIPENQUE, MASCA, GARACHICO].map(pt).join("|"));
+  gm([ARCHIPENQUE, MASCA].map(pt).join("|"));
 
-/** From Loro Parque through La Orotava and San Pedro to the apartment */
+/** From Loro Parque through La Orotava, San Pedro and Garachico to the apartment */
 export const navBack = (home: { lat: number; lng: number }) =>
   "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" +
   gm(pt(home)) +
   "&waypoints=" +
-  gm([OROTAVA, SAN_PEDRO].map(pt).join("|"));
+  gm([OROTAVA, SAN_PEDRO, GARACHICO].map(pt).join("|"));
 
 export const stopMaps = (s: Stop) => `https://www.google.com/maps/search/?api=1&query=${gm(s.maps)}`;
