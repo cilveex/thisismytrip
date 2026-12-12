@@ -1,6 +1,7 @@
 import type { PublicTrip } from "@/lib/public-trip";
 import type { Who } from "@/lib/trip-data";
 import { useI18n, type I18n } from "./i18n";
+import type { Home } from "./places";
 
 export type Stay = PublicTrip["stays"][number];
 
@@ -25,4 +26,22 @@ export function useGroups(trip: PublicTrip) {
   const names = (who: string) => listJoin(trip.travellers.filter((x) => x.apt === who).map((x) => x.name), t("and"));
   const group = (who: Who) => (who === "family" ? t("group.family") : names("couple") || t("group.couple"));
   return { names, group };
+}
+
+/** The booked apartments that have a spot, as house pins for a map (family first) */
+export function useHomes(trip: PublicTrip): Home[] {
+  const { t } = useI18n();
+  const { group } = useGroups(trip);
+  return sortStays(trip.stays)
+    .filter((s) => s.booked && s.lat != null && s.lng != null)
+    .map((s) => ({
+      id: s.id,
+      lat: s.lat!,
+      lng: s.lng!,
+      label: pinLabel(s, t),
+      name: s.name,
+      who: group(s.who),
+      group: s.who,
+      maps: mapsUrl(s),
+    }));
 }

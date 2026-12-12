@@ -4,8 +4,8 @@ import type { PublicTrip } from "@/lib/public-trip";
 import { isTouch } from "@/lib/device";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { fromHome, mapsSearch, PLACES, type Home, type Place, type PlaceKind } from "./places";
-import { mapsUrl, sortStays, useGroups } from "./stay-format";
+import { fromHome, mapsSearch, PLACES, type Place, type PlaceKind } from "./places";
+import { useHomes } from "./stay-format";
 
 const ExploreMap = lazy(() => import("./ExploreMap"));
 
@@ -19,23 +19,11 @@ const ICON: Record<PlaceKind, LucideIcon> = { cafe: Coffee, food: Utensils, sigh
  */
 export function Explore({ trip }: { trip: PublicTrip }) {
   const { t } = useI18n();
-  const { group } = useGroups(trip);
   const [kind, setKind] = useState<PlaceKind | "all">("all");
   const [island, setIsland] = useState(false);
   const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
   const mapBox = useRef<HTMLDivElement>(null);
-  const homes: Home[] = sortStays(trip.stays)
-    .filter((s) => s.booked && s.lat != null && s.lng != null)
-    .map((s) => ({
-      id: s.id,
-      lat: s.lat!,
-      lng: s.lng!,
-      label: t(s.who === "family" ? "pin.family" : "pin.couple"),
-      name: s.name,
-      who: group(s.who),
-      group: s.who,
-      maps: mapsUrl(s),
-    }));
+  const homes = useHomes(trip);
   // Closest first within each kind
   const shown = (kind === "all" ? PLACES : PLACES.filter((p) => p.kind === kind))
     .map((p) => ({ p, m: fromHome(p, homes) }))

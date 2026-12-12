@@ -13,11 +13,13 @@ import { Stays } from "./Stays";
 import { Explore } from "./Explore";
 import { PLACES } from "./places";
 import { Weather } from "./Weather";
+import { Sunday } from "./Sunday";
 import { AreaGallery } from "./AreaGallery";
 import { AREA_PHOTOS } from "@/lib/area-photos";
 import { isKey, useI18n, type Lang } from "./i18n";
 
 const SECTIONS = [
+  { id: "sunday", key: "nav.sunday" },
   { id: "flights", key: "nav.flights" },
   { id: "weather", key: "nav.weather" },
   { id: "stay", key: "nav.stay" },
@@ -47,7 +49,7 @@ function Page() {
   const sections = SECTIONS.filter(
     (s) => (s.id !== "info" || !!trip?.goodToKnow.length) &&
       (s.id !== "why" || hasWhy(trip)) && (s.id !== "weather" || tripPhase() !== "after") &&
-      (s.id !== "explore" || PLACES.length > 0),
+      (s.id !== "explore" || PLACES.length > 0) && (s.id !== "sunday" || tripPhase() !== "after"),
   );
 
   return (
@@ -68,6 +70,7 @@ function Page() {
           </p>
         ) : (
           <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">
+            {tripPhase() !== "after" && <SundaySection trip={trip} />}
             <Flights trip={trip} />
             {tripPhase() !== "after" && <WeatherSection />}
             <StaySection trip={trip} />
@@ -492,6 +495,15 @@ function shiftZone(depart: string, fromCode: string, arrive: string, toCode: str
 }
 
 /* ---------------- Weather ---------------- */
+
+function SundaySection({ trip }: { trip: PublicTrip }) {
+  const { t } = useI18n();
+  return (
+    <Section id="sunday" title={t("sun.title")} icon={<Ticket className="h-6 w-6" />}>
+      <Sunday trip={trip} />
+    </Section>
+  );
+}
 
 function WeatherSection() {
   const { t } = useI18n();
