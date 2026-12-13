@@ -1,6 +1,6 @@
 /**
- * Sunday 13 December: Loro Parque, with viewpoints on the way there, and a drive through La Orotava,
- * the green north coast and Garachico on the way back. Written here, not in the planner.
+ * Sunday 13 December: Loro Parque, with viewpoints on the way there. On the way back La Orotava, then
+ * the motorway through Santa Cruz and round the south of the island (what we actually drove). Written here, not in the planner.
  *
  * Drive times: OpenStreetMap routing, padded for the mountain roads (the router is optimistic on
  * hairpins). Show times: loroparque.com "Plan your visit", checked 12 Dec 2026 – the board at the
@@ -28,10 +28,8 @@ const ARCHIPENQUE: Stop = { n: 1, kind: "view", name: "Mirador de Archipenque", 
 const MASCA: Stop = { n: 2, kind: "view", name: "Mirador de la Aldea de Masca", lat: 28.30549, lng: -16.84013, leg: "there", maps: "Mirador de la Aldea de Masca, Masca" };
 const LORO: Stop = { n: 3, kind: "park", name: "Loro Parque", lat: 28.40863, lng: -16.56432, leg: "park", maps: "Loro Parque, Puerto de la Cruz" };
 const OROTAVA: Stop = { n: 4, kind: "town", name: "La Orotava", lat: 28.39061, lng: -16.52338, leg: "back", maps: "Plaza de la Constitución, La Orotava" };
-const SAN_PEDRO: Stop = { n: 5, kind: "view", name: "Mirador de San Pedro", lat: 28.39576, lng: -16.59402, leg: "back", maps: "Mirador de San Pedro, Los Realejos" };
-const GARACHICO: Stop = { n: 6, kind: "coffee", name: "Garachico", lat: 28.37318, lng: -16.76463, leg: "back", maps: "Plaza de la Libertad, Garachico" };
 
-export const STOPS: Stop[] = [ARCHIPENQUE, MASCA, LORO, OROTAVA, SAN_PEDRO, GARACHICO];
+export const STOPS: Stop[] = [ARCHIPENQUE, MASCA, LORO, OROTAVA];
 
 export interface Link {
   label: L;
@@ -59,8 +57,8 @@ export type Step =
 export const SUMMARY = {
   there: { min: 110, km: 66 },
   park: { from: "11:30", to: "16:00" },
-  back: { min: 115, km: 77 },
-  home: "19:15",
+  back: { min: 130, km: 144 },
+  home: "18:30",
 };
 
 /** In the park, in order. Shows: orcas and dolphins are the ones we came for. */
@@ -224,64 +222,34 @@ export const STEPS: Step[] = [
       en: "We stay in the car and drive slowly through the old-town streets around Plaza de la Constitución, Iglesia de la Concepción and Casa de los Balcones with its carved wooden balconies. The square looks down the valley to the ocean. For the driver: the streets are narrow, steep and cobbled, many one-way – follow the signs, not just the sat-nav.",
     },
   },
-  { type: "drive", min: 15, km: 8, leg: "back", via: { lv: "uz rietumiem pa TF-5", en: "west on the TF-5" } },
   {
-    type: "stop",
-    time: "16:50–17:05",
-    n: 5,
-    title: { lv: "Mirador de San Pedro", en: "Mirador de San Pedro" },
-    text: {
-      lv: "Zaļā ziemeļu piekraste no augšas: palmas, banānu lauki un okeāns. Īsa pietura – ja visi noguruši, var izlaist.",
-      en: "The green north coast from above: palms, banana fields and the ocean. A short stop – skip it if everyone's tired.",
-    },
-    chair: {
-      lv: "Skats ir pie stāvvietas. Taka lejā uz Rambla de Castro ir stāva – to izlaidiet.",
-      en: "The view is by the car park. The path down to Rambla de Castro is steep – skip it.",
-    },
+    type: "drive",
+    min: 35,
+    km: 36,
+    leg: "back",
+    via: { lv: "pa TF-5 automaģistrāli uz Santa Cruz de Tenerife", en: "on the TF-5 motorway to Santa Cruz de Tenerife" },
   },
   {
     type: "drive",
-    min: 30,
-    km: 20,
+    min: 80,
+    km: 99,
     leg: "back",
-    via: { lv: "gar ziemeļu krastu caur Icod de los Vinos (TF-5, TF-42)", en: "along the north coast via Icod de los Vinos (TF-5, TF-42)" },
+    via: {
+      lv: "no Santa Cruz pa TF-1 automaģistrāli apkārt salas dienvidiem, tad caur Adeje gar krastu uz Losgigantesu (TF-1, TF-47)",
+      en: "from Santa Cruz on the TF-1 motorway round the south of the island, then via Adeje up the coast to Los Gigantes (TF-1, TF-47)",
+    },
+    note: { lv: "Garāk, bet visu ceļu pa lieliem ceļiem – bez kalnu serpentīniem tumsā.", en: "Longer, but main roads all the way – no mountain hairpins in the dark." },
   },
   {
     type: "stop",
-    time: "17:35–18:20",
-    n: 6,
-    title: { lv: "Garachico", en: "Garachico" },
-    text: {
-      lv: "Pastaiga pa krastmalu līdz Castillo de San Miguel un El Caletón lavas baseiniem, saulriets virs okeāna ap 18:10. Kafija vai uzkoda El Parranda – mazā kanāriešu bārā (Calle Martín de Andújar, 1) – vai pie kioska ar galdiņiem vecajā laukumā (Plaza de la Libertad). Šoferim: cortado vai barraquito sin licor (bez liķiera).",
-      en: "A walk along the seafront to Castillo de San Miguel and the El Caletón lava pools, sunset over the ocean about 18:10. Coffee or a snack at El Parranda, a small Canarian bar (Calle Martín de Andújar, 1), or at the kiosk with tables on the old square (Plaza de la Libertad). For the driver: cortado, or barraquito sin licor (no liqueur).",
-    },
-    chair: {
-      lv: "Vecpilsēta un krastmala ir līdzenas – ar ratiņkrēslu ērti.",
-      en: "The old town and the seafront are flat – easy with the wheelchair.",
-    },
-    links: [
-      { label: { lv: "El Parranda", en: "El Parranda" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Cafetería Bodegón El Parranda, Garachico") },
-      { label: { lv: "Kiosks laukumā", en: "Kiosk on the square" }, href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Kiosco Plaza La Libertad, Garachico") },
-    ],
-  },
-  {
-    type: "drive",
-    min: 55,
-    km: 40,
-    leg: "back",
-    via: { lv: "caur Icod de los Vinos, El Tanque un Santiago del Teide (TF-42, TF-82)", en: "via Icod de los Vinos, El Tanque and Santiago del Teide (TF-42, TF-82)" },
-    note: {
-      lv: "Jau tumsā pa kalnu ceļu – brauciet mierīgi.",
-      en: "In the dark on the mountain road – take it easy.",
-    },
-  },
-  {
-    type: "stop",
-    time: "~19:15",
+    time: "~18:30",
     title: { lv: "Mājās", en: "Home" },
     text: { lv: "Puerto de Santiago.", en: "Puerto de Santiago." },
   },
 ];
+
+/** Keeps Google on the motorway through Santa Cruz rather than back over the mountains */
+const SANTA_CRUZ = { lat: 28.4636, lng: -16.2518 };
 
 const gm = (q: string) => encodeURIComponent(q);
 const pt = (p: { lat: number; lng: number }) => `${p.lat},${p.lng}`;
@@ -293,11 +261,11 @@ export const navThere = () =>
   "&waypoints=" +
   gm([ARCHIPENQUE, MASCA].map(pt).join("|"));
 
-/** From Loro Parque through La Orotava, San Pedro and Garachico to the apartment */
+/** From Loro Parque through La Orotava and Santa Cruz, round the south to the apartment */
 export const navBack = (home: { lat: number; lng: number }) =>
   "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" +
   gm(pt(home)) +
   "&waypoints=" +
-  gm([OROTAVA, SAN_PEDRO, GARACHICO].map(pt).join("|"));
+  gm([OROTAVA, SANTA_CRUZ].map(pt).join("|"));
 
 export const stopMaps = (s: Stop) => `https://www.google.com/maps/search/?api=1&query=${gm(s.maps)}`;
