@@ -204,7 +204,8 @@ const en = {
   "budget.title": "Costs",
   "cost.car": "Car rental",
   "cost.carDates": "8–15 December",
-  "cost.carAlt": "VW Transporter minibus",
+  "cost.carAlt": "Škoda Kodiaq, 7 seats",
+  "cost.carPhoto": "Škoda Kodiaq, like ours. Photo: {by}, {license}",
   "cost.loro": "Loro Parque",
   "cost.perPerson": "per person",
 
@@ -422,7 +423,8 @@ const lv: Partial<Record<Key, string>> = {
   "budget.title": "Izmaksas",
   "cost.car": "Mašīnas noma",
   "cost.carDates": "8.–15. decembris",
-  "cost.carAlt": "Mikroautobuss VW Transporter",
+  "cost.carAlt": "Škoda Kodiaq, 7 vietas",
+  "cost.carPhoto": "Škoda Kodiaq, tāda pati kā mūsējā. Foto: {by}, {license}",
   "cost.loro": "Loro Parque",
   "cost.perPerson": "katram",
 

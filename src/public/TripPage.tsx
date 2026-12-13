@@ -605,7 +605,13 @@ function ExploreSection({ trip }: { trip: PublicTrip }) {
 /** What the big things cost. Fixed amounts, written here rather than worked out from the planner. */
 const COSTS = {
   car: 363.55,
-  carImg: "https://top-car-hire.com/uploads/images/GROUP-23-V-FVMR-VW-TRANSPORTER.png",
+  /** Škoda Kodiaq II, Wikimedia Commons (free to use with credit): a car like ours, not our own */
+  carPhoto: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/%C5%A0koda_Kodiaq_II_IMG_9433.jpg/960px-%C5%A0koda_Kodiaq_II_IMG_9433.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Kodiaq_II_IMG_9433.jpg",
+    by: "Alexander-93",
+    license: "CC BY-SA 4.0",
+  },
   loro: 44,
   loroUrl: "https://www.loroparque.com/en/",
 };
@@ -642,15 +648,23 @@ function Costs() {
     <Section id="budget" title={t("budget.title")} icon={<Wallet className="h-6 w-6" />}>
       <ul className="divide-y rounded-[var(--radius-card)] border bg-card px-4 md:px-6">
         <CostRow icon={<Car className="h-6 w-6" />} label={t("cost.car")} detail={t("cost.carDates")} amount={money(COSTS.car, lang)}>
-          <img
-            src={COSTS.carImg}
-            alt={t("cost.carAlt")}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={(e) => (e.currentTarget.hidden = true)}
-            className="mx-auto mt-3 max-h-56 w-full max-w-md object-contain"
-          />
+          {/* The whole photo and its credit go if the photo can't load */}
+          <figure className="mx-auto mt-3 max-w-md">
+            <img
+              src={COSTS.carPhoto.src}
+              alt={t("cost.carAlt")}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={(e) => (e.currentTarget.parentElement!.hidden = true)}
+              className="aspect-[16/9] w-full rounded-2xl bg-soft object-cover"
+            />
+            <figcaption className="mt-1.5 text-sm text-muted">
+              <a href={COSTS.carPhoto.page} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+                {t("cost.carPhoto", { by: COSTS.carPhoto.by, license: COSTS.carPhoto.license })}
+              </a>
+            </figcaption>
+          </figure>
         </CostRow>
         <CostRow icon={<Ticket className="h-6 w-6" />} label={t("cost.loro")} detail={t("cost.perPerson")} amount={money(COSTS.loro, lang)}>
           <a
