@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { Binoculars, Briefcase, CalendarPlus, Car, CloudSun, CircleCheck, Compass, ExternalLink, Footprints, Info, Luggage, MapPin, Plane, PlaneLanding, PlaneTakeoff, Scale, ShoppingBag, Ticket, Users, Wallet } from "lucide-react";
 import { usePublicTrip } from "@/lib/public-store";
 import type { PublicTrip } from "@/lib/public-trip";
-import { hasTime, leaveAt, meetAt } from "@/lib/flights";
+import { hasTime, meetAt } from "@/lib/flights";
 import { daysUntilDeparture, tripPhase } from "@/lib/dates";
 import { downloadIcs, type CalEvent } from "@/lib/ics";
 import { DEPARTURE, NIGHTS, type Flight } from "@/lib/trip-data";
@@ -347,6 +347,9 @@ function Code({ code, city, align }: { code: string; city: string; align?: "righ
   );
 }
 
+/** When we leave Los Gigantes for the airport on the last day */
+const LEAVE_FOR_AIRPORT = "10:00";
+
 function Flights({ trip }: { trip: PublicTrip }) {
   const { t } = useI18n();
   const f = useFmt();
@@ -354,7 +357,9 @@ function Flights({ trip }: { trip: PublicTrip }) {
   const back = trip.flights.return;
   const outMeet = meetAt(out);
   const backMeet = meetAt(back);
-  const leave = leaveAt(back);
+  // Fixed rather than worked out from the flight: the driver drops everyone at the airport, then
+  // fills up and returns the car, so we leave earlier than the flight alone would need
+  const leave = hasTime(back.depart) ? `${back.depart.slice(0, 10)}T${LEAVE_FOR_AIRPORT}` : "";
 
   const events: CalEvent[] = [
     { id: "meet-out", title: f.meet(out.from), start: outMeet, end: out.depart, airport: out.from, location: f.airport(out.from) },
@@ -390,6 +395,7 @@ function Flights({ trip }: { trip: PublicTrip }) {
           {hasTime(back.depart) ? (
             <>
               <BigTime label={t("flights.leave")} dt={leave} airport={back.from} />
+              <p className="mt-2 text-base text-muted">{t("flights.leaveWhy")}</p>
               <ul className="divide-y">
                 <TimeRow icon={<Users className="h-6 w-6" />} label={f.meet(back.from)} dt={backMeet} airport={back.from} />
                 <TimeRow icon={<PlaneTakeoff className="h-6 w-6" />} label={t("flights.departs")} dt={back.depart} airport={back.from} />
